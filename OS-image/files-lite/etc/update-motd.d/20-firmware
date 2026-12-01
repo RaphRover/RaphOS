@@ -1,0 +1,31 @@
+#!/usr/bin/python3
+
+"""Display a firmware update notice from the cached firmware status."""
+
+import json
+import sys
+from pathlib import Path
+
+STATUS_PATH = Path("/var/lib/raph/firmware-update/status.json")
+
+
+def main() -> None:
+    """Print an update notice only when the cached status reports an update."""
+    try:
+        status = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"Cannot read firmware status from {STATUS_PATH}: {exc}", file=sys.stderr)
+        return
+
+    if isinstance(status, dict) and status.get("update_available") is True:
+        print("A newer firmware is available from the installed raph_fw package.")
+        print(
+            "To update the firmware, see: "
+            "https://docs.fictionlab.pl/raph-rover/guides/firmware-update"
+        )
+
+
+if __name__ == "__main__":
+    main()
