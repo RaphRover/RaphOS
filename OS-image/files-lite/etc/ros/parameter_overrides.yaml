@@ -38,7 +38,7 @@
   #        params:
   #          lower_angle: 3.4
   #          upper_angle: 3.9
-  #  rplidar_node:
+  #  rplidar_driver:
   #    ros__parameters:
   #      rpm: 600
   #      interpolated_rays: true
