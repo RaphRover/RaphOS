@@ -3,10 +3,12 @@
 """Display a firmware update notice from the cached firmware status."""
 
 import json
+import os
 import sys
 from pathlib import Path
 
-STATUS_PATH = Path("/var/lib/raph/firmware-update/status.json")
+ROS_HOME = os.environ.get("ROS_HOME", "~/.ros")
+STATUS_PATH = Path(ROS_HOME).expanduser() / "firmware-update" / "status.json"
 
 
 def main() -> None:
@@ -20,7 +22,8 @@ def main() -> None:
         return
 
     if isinstance(status, dict) and status.get("update_available") is True:
-        print("A newer firmware is available from the installed raph_fw package.")
+        print("A newer RaphCore firmware is available in the installed raph_fw package:")
+        print(f"Latest version: {status.get('latest_version')}, installed version: {status.get('current_version')}")
         print(
             "To update the firmware, see: "
             "https://docs.fictionlab.pl/raph-rover/guides/firmware-update"
