@@ -46,10 +46,19 @@
   # Note the above structure: The "scan_to_scan_filter_chain" and "rplidar_node" are separate nodes under the "rplidar" namespace, each with its own parameters.
   # Don't use rplidar/scan_to_scan_filter_chain or rplidar/rplidar_node as the parameter path, as it might not work.
 
-  # 3. Reducing frequency and compression quality of the Oak RGB image:
+  # 3. Oak camera options. Uncomment only the settings you want to override:
   #oak:
   #  ros__parameters:
   #    rgb:
   #      fps: 10.0
   #    rgb_compressed:
   #      jpeg_quality: 50
+  #    depth:
+  #      min_distance: 0.2
+  #      max_distance: 5.0
+  #    nn:
+  #      enabled: true
+  #      model: 'luxonis/yolov6-nano:r2-coco-512x384'
+  #      fps: 5.0
+  #      confidence_threshold: 0.5
+  #      num_shaves: 3
