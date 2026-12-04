@@ -56,6 +56,7 @@
   #    depth:
   #      min_distance: 0.2
   #      max_distance: 5.0
+  #      confidence_threshold: 110
   #    nn:
   #      enabled: true
   #      model: 'luxonis/yolov6-nano:r2-coco-512x384'
