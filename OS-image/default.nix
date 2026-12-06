@@ -18,9 +18,9 @@ let
 
   packageLists =
     let
-      noble-updates-stamp = "20261119T120000Z";
+      noble-updates-stamp = "20261206T120000Z";
       ros2-stamp = "2026-11-16";
-      fictionlab-stamp = "2026-11-23";
+      fictionlab-stamp = "2026-12-06";
     in
     [
       {
@@ -48,7 +48,7 @@ let
         packagesFile = (
           fetchurl {
             url = "http://snapshot.ubuntu.com/ubuntu/${noble-updates-stamp}/dists/noble-updates/main/binary-amd64/Packages.xz";
-            sha256 = "sha256-M9hCEsPuHkLZQquLKdUebr8K3k7/2kKtzc7DPWWAjuc=";
+            sha256 = "sha256-SZfuenQSsu9SpAU8jhhGMvkJG55SOB2uLasO+Hj0eVw=";
           }
         );
         urlPrefix = "http://snapshot.ubuntu.com/ubuntu/${noble-updates-stamp}";
@@ -58,7 +58,7 @@ let
         packagesFile = (
           fetchurl {
             url = "http://snapshot.ubuntu.com/ubuntu/${noble-updates-stamp}/dists/noble-updates/universe/binary-amd64/Packages.xz";
-            sha256 = "sha256-erTe4skOs0F3S+cXGivRVNyEsARl43j6ukCgJU4EF8I=";
+            sha256 = "sha256-2cdxzA11O49Lkg4RXm4wOk7y1YfrD+mW/b++7Dk+6k4=";
           }
         );
         urlPrefix = "http://snapshot.ubuntu.com/ubuntu/${noble-updates-stamp}";
@@ -78,7 +78,7 @@ let
         packagesFile = (
           fetchurl {
             url = "https://archive.fictionlab.pl/dists/noble/snapshots/${fictionlab-stamp}/main/binary-amd64/Packages.gz";
-            sha256 = "sha256-Ns4jsA3LxCZq1PEmgOWlpIrU3nYJ2NYeH4+LyvI50us=";
+            sha256 = "sha256-64z5xF6vGm0hfFsYIuGSATfKlBM+vCLVEDOJe1JblKk=";
           }
         );
         urlPrefix = "https://archive.fictionlab.pl";
